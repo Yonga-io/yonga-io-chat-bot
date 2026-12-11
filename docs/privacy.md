@@ -15,7 +15,7 @@ The bot is built to answer and forget. This page describes the code in this repo
 |---|---|---|
 | Language choice (`tr` / `en`) | chat id | until changed |
 | Rate-limit counters | chat id | at most 2 days |
-| Text searches behind result buttons | a hash of the text, not the chat id | 1 day |
+| Search texts too long to fit in a button (shorter ones live only in the button) | a hash of the text, not the chat id | 1 day |
 | Cached Yonga responses (station data) | a hash of the query | up to 1 day |
 | Daily call counter, alert markers | nothing personal | up to 2 days |
 | Blocklist | chat id | until unblocked |

@@ -26,6 +26,13 @@ export interface Reply {
   buttons: Button[][];
 }
 
+/** How connector codes are shown to drivers. */
+export const CONNECTOR_LABELS: Record<NonNullable<Connector>, string> = {
+  CCS2: "CCS2",
+  Type2: "Type 2",
+  CHAdeMO: "CHAdeMO",
+};
+
 export const DEFAULT_FILTERS: Filters = { socket: "DC", connector: null };
 export const RADIUS_STEPS = [3, 10, 25];
 

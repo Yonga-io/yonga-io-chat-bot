@@ -48,6 +48,20 @@ describe("response cache", () => {
     expect(bot.last()?.text).toContain("Stale but useful");
   });
 
+  it("does not hide a spent monthly quota behind an old cached answer", async () => {
+    const bot = setup();
+    bot.answer(one("Stale"), fixture("errors/429-quota"));
+    await bot.post(textUpdate("Kadıköy"));
+    vi.setSystemTime(new Date("2026-12-11T12:00:00Z"));
+    await bot.post(textUpdate("Kadıköy"));
+    expect(
+      bot
+        .sent()
+        .filter((c) => c.body.chat_id === 42)
+        .at(-1)?.body.text,
+    ).toContain("bu ay");
+  });
+
   it("can be turned off with CACHE_TTL_SECONDS=0", async () => {
     const bot = setup({ CACHE_TTL_SECONDS: "0" });
     bot.answer(one(), one());

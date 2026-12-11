@@ -1,3 +1,4 @@
+import { REPO_URL, YONGA_HOME } from "../links.js";
 import type { Messages } from "./index.js";
 
 export const en: Messages = {
@@ -26,12 +27,12 @@ export const en: Messages = {
     "🔎 Or type a place, station or network name (at least 3 characters).\n" +
     "Use the buttons under the results to change the radius, AC/DC and the connector.\n\n" +
     "<b>Commands</b>\n/start · start\n/lang · choose a language (Türkçe / English)\n/privacy · privacy\n/help · this message\n\n" +
-    'Data: <a href="https://yonga.io/?utm_source=telegram&utm_medium=bot&utm_campaign=yonga-io-chat-bot">Yonga.io</a> (source: EPDK). ' +
-    'Open source: <a href="https://github.com/Yonga-io/yonga-io-chat-bot">GitHub</a>',
+    `Data: <a href="${YONGA_HOME}">Yonga.io</a> (source: EPDK). ` +
+    `Open source: <a href="${REPO_URL}">GitHub</a>`,
   privacy:
     "<b>Privacy</b>\n" +
     "Your location is used only to answer you and is not stored. It is rounded to about 100 metres for the search.\n" +
-    "The only personal preference we keep is your language. Rate-limit counters tied to your chat id are kept for at most two days. Text you type as a search is kept for a day, not linked to you, so the buttons under the results keep working.\n" +
+    "The only personal preference we keep is your language. Rate-limit counters tied to your chat id are kept for at most two days. Long search texts (too long to fit in a button) are kept for a day, not linked to you, so the buttons under the results keep working.\n" +
     "Searches go to the Yonga.io API for station data; your chat id is not sent.",
   chooseLang: "Dil seçin / Choose a language:",
   langChanged: "✅ Language: English",

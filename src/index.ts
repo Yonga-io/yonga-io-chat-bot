@@ -22,6 +22,11 @@ export default {
     if (url.pathname !== "/telegram") return new Response("Not found", { status: 404 });
     if (request.method !== "POST") return new Response("Method not allowed", { status: 405 });
 
+    // Check the secret first, so unauthenticated requests never reach config errors or logs.
+    const expected = env.TELEGRAM_WEBHOOK_SECRET?.trim();
+    const secret = request.headers.get("x-telegram-bot-api-secret-token") ?? "";
+    if (expected && !sameSecret(secret, expected)) return new Response("Unauthorized", { status: 401 });
+
     const config = readConfig(env);
     if ("missing" in config) {
       console.error(
@@ -29,8 +34,6 @@ export default {
       );
       return new Response("Bot is not configured", { status: 500 });
     }
-    const secret = request.headers.get("x-telegram-bot-api-secret-token") ?? "";
-    if (!sameSecret(secret, config.webhookSecret)) return new Response("Unauthorized", { status: 401 });
 
     let update: TgUpdate;
     try {

@@ -41,6 +41,7 @@ describe("when nothing is nearby", () => {
     expect(bot.yonga.map((c) => c.query.radius)).toEqual(["3", "10", "25"]);
     const msg = bot.last();
     expect(msg?.text).toContain("25 km içinde istasyon bulunamadı");
+    expect(msg?.text).toContain("EPDK"); // the data source footer, even when empty
     // the driver can still loosen the filters
     expect(buttons(msg).map((b) => b.text)).toContain("Tümü");
   });

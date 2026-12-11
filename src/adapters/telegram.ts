@@ -3,7 +3,7 @@ import { errorReply } from "../core/errors.js";
 import { type Messages, t } from "../core/i18n/index.js";
 import { DEFAULT_FILTERS, type Reply, roundCoord, type Search } from "../core/model.js";
 import { runSearch } from "../core/search.js";
-import type { Config, Lang } from "../env.js";
+import { type Config, isLang, type Lang } from "../env.js";
 import { alertOperator } from "../ops/alerts.js";
 import { log } from "../ops/log.js";
 import { CountingYonga } from "../ops/metrics.js";
@@ -128,9 +128,9 @@ function yongaFor(config: Config, api: TelegramApi): YongaGet {
 /** A stored /lang choice wins; else Telegram's language_code (tr or en); else DEFAULT_LANGUAGE. */
 async function chatLanguage(chatId: number, code: string | undefined, config: Config): Promise<Lang> {
   const stored = await config.kv.get(`lang:${chatId}`);
-  if (stored === "tr" || stored === "en") return stored;
+  if (isLang(stored)) return stored;
   const base = code?.toLowerCase().split("-")[0];
-  return base === "tr" || base === "en" ? base : config.defaultLanguage;
+  return isLang(base) ? base : config.defaultLanguage;
 }
 
 /** "/block@MyBot 42" → { name: "block", args: ["42"] } */

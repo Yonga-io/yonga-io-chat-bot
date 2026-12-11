@@ -57,6 +57,24 @@ describe("typing a place", () => {
     expect(bot.last("editMessageText")?.text).toContain("Kadıköy");
   });
 
+  it("keeps a short query in the button itself, not in storage", async () => {
+    const bot = setup();
+    bot.answer(results());
+    await bot.post(textUpdate("Kadıköy"));
+    expect(button(bot.last(), "AC").callback_data).toContain("Kadıköy");
+    expect([...bot.kv.store.keys()].some((k) => k.startsWith("q:"))).toBe(false);
+  });
+
+  it("still works for a query too long to fit in a button", async () => {
+    const bot = setup();
+    const long = "Kadıköy Moda Caddesi Bahariye İskele Otopark";
+    bot.answer(results(), results());
+    await bot.post(textUpdate(long));
+    const msg = bot.last();
+    await bot.post(callbackUpdate(button(msg, "AC").callback_data!));
+    expect(bot.yonga[1]?.query).toMatchObject({ search_term: long, socket_type: "AC" });
+  });
+
   it("asks for at least 3 characters without calling Yonga", async () => {
     const bot = setup();
     await bot.post(textUpdate("ab"));

@@ -1,4 +1,5 @@
 import type { Config } from "../env.js";
+import { DAY_COUNTER_TTL, utcDay } from "./util.js";
 
 export type RateResult = "ok" | "minute" | "day";
 
@@ -10,7 +11,7 @@ export type RateResult = "ok" | "minute" | "day";
 export async function takeToken(chatId: number, config: Config): Promise<RateResult> {
   const now = Date.now();
   const minuteKey = `rl:m:${chatId}:${Math.floor(now / 60_000)}`;
-  const dayKey = `rl:d:${chatId}:${new Date(now).toISOString().slice(0, 10)}`;
+  const dayKey = `rl:d:${chatId}:${utcDay(now)}`;
   const [minute, day] = await Promise.all([config.kv.get(minuteKey), config.kv.get(dayKey)]);
   const m = Number(minute ?? 0);
   const d = Number(day ?? 0);
@@ -18,7 +19,7 @@ export async function takeToken(chatId: number, config: Config): Promise<RateRes
   if (config.ratePerMinute > 0 && m >= config.ratePerMinute) return "minute";
   await Promise.all([
     config.kv.put(minuteKey, String(m + 1), { expirationTtl: 120 }),
-    config.kv.put(dayKey, String(d + 1), { expirationTtl: 172_800 }),
+    config.kv.put(dayKey, String(d + 1), { expirationTtl: DAY_COUNTER_TTL }),
   ]);
   return "ok";
 }

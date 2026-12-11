@@ -23,6 +23,10 @@ export interface Env {
 
 export type Lang = "tr" | "en";
 
+export function isLang(value: unknown): value is Lang {
+  return value === "tr" || value === "en";
+}
+
 export interface Config {
   yongaToken: string;
   yongaBaseUrl: string;
@@ -47,8 +51,8 @@ function num(value: string | undefined, fallback: number): number {
 
 export const SETUP_HELP =
   "Set YONGA_API_TOKEN, TELEGRAM_BOT_TOKEN and TELEGRAM_WEBHOOK_SECRET. " +
-  "Create a free Yonga account at https://dash.yonga.io/register and create a token under API tokens " +
-  "on the dashboard home page (docs: https://yonga.io/docs).";
+  "Create a free Yonga account at https://dash.yonga.io/register?utm_source=github&utm_medium=oss&utm_campaign=yonga-io-chat-bot " +
+  "and create a token on the dashboard home page, under API Anahtarlarım (docs: https://yonga.io/docs).";
 
 /** Reads the environment. Returns the names of missing required variables instead of a config. */
 export function readConfig(env: Env): Config | { missing: string[] } {

@@ -15,6 +15,7 @@ export class YongaError extends Error {
     readonly kind: YongaErrorKind,
     readonly status: number,
     readonly resetsAt: string | null = null,
+    readonly retryAfter: number | null = null,
   ) {
     super(`Yonga ${kind} (${status})`);
   }
@@ -52,18 +53,30 @@ export class YongaClient implements YongaGet {
       | (Envelope<T> & { error?: { name?: string; details?: { resets_at?: string } } })
       | null;
     if (res.ok && body) return body;
-    throw toError(res.status, body?.error);
+    const err = toError(res.status, body?.error, res.headers.get("retry-after"));
+    if (err.retryAfter !== null) log("yonga_rate_limited", { path, retry_after: err.retryAfter });
+    throw err;
   }
 }
 
-function toError(status: number, error?: { name?: string; details?: { resets_at?: string } }): YongaError {
+interface ApiError {
+  name?: string;
+  details?: { resets_at?: string; retry_after?: number };
+}
+
+function toError(status: number, error: ApiError | undefined, retryAfterHeader: string | null): YongaError {
   if (status === 401 || status === 403) return new YongaError("unauthorized", status);
   if (status === 404) return new YongaError("not_found", status);
   if (status === 422) return new YongaError("validation", status);
   if (status === 429) {
     return error?.name === "QuotaExceededError"
       ? new YongaError("quota", status, error.details?.resets_at ?? null)
-      : new YongaError("rate_limited", status);
+      : new YongaError(
+          "rate_limited",
+          status,
+          null,
+          error?.details?.retry_after ?? (Number(retryAfterHeader) || null),
+        );
   }
   return new YongaError("unavailable", status);
 }

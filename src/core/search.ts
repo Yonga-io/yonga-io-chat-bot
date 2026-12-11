@@ -5,6 +5,7 @@ import { esc, footer, stationLine } from "./format.js";
 import { t } from "./i18n/index.js";
 import {
   type Button,
+  CONNECTOR_LABELS,
   type Connector,
   type Filters,
   RADIUS_STEPS,
@@ -23,7 +24,7 @@ export interface SearchDeps {
   lang: Lang;
 }
 
-function query(s: Search): Record<string, string | number | undefined> {
+function apiQuery(s: Search): Record<string, string | number | undefined> {
   const common = {
     socket_type: s.filters.socket === "ALL" ? undefined : s.filters.socket,
     connector_type: s.filters.connector ?? undefined,
@@ -41,14 +42,14 @@ export async function runSearch(search: Search, deps: SearchDeps): Promise<Reply
   const { lang } = deps;
   const m = t(lang);
   let s = search;
-  let res: Envelope<StationRow[]> = await deps.yonga.get("/charging-stations", query(s));
+  let res: Envelope<StationRow[]> = await deps.yonga.get("/charging-stations", apiQuery(s));
 
   // Nothing nearby on the first page: widen the radius step by step (3 → 10 → 25 km).
   if (s.kind === "near" && s.page === 1 && res.data.length === 0) {
     const near = s;
     for (const radius of RADIUS_STEPS.filter((r) => r > near.radius)) {
       s = { ...near, radius };
-      res = await deps.yonga.get("/charging-stations", query(s));
+      res = await deps.yonga.get("/charging-stations", apiQuery(s));
       if (res.data.length > 0) break;
     }
   }
@@ -56,7 +57,7 @@ export async function runSearch(search: Search, deps: SearchDeps): Promise<Reply
   const rows = res.data;
   if (rows.length === 0) {
     const text = s.kind === "near" ? m.noneNear(s.radius) : m.noneText(esc(s.query));
-    return { text: `${text}\n\n${m.tryFilters}`, buttons: filterRows(s, lang) };
+    return { text: `${text}\n\n${m.tryFilters}\n\n${footer(lang)}`, buttons: filterRows(s, lang) };
   }
 
   const offset = (s.page - 1) * PAGE_SIZE;
@@ -82,7 +83,7 @@ export async function runSearch(search: Search, deps: SearchDeps): Promise<Reply
   return { text, buttons };
 }
 
-function mark(label: string, on: boolean): string {
+function checkmark(label: string, on: boolean): string {
   return on ? `✓ ${label}` : label;
 }
 
@@ -94,21 +95,21 @@ function filterRows(s: Search, lang: Lang): Button[][] {
   if (s.kind === "near") {
     rows.push(
       RADIUS_OPTIONS.map((r) => ({
-        label: mark(`${r} km`, r === s.radius),
+        label: checkmark(`${r} km`, r === s.radius),
         action: { type: "search", search: { ...s, radius: r, page: 1 } },
       })),
     );
   }
   rows.push(
     SOCKETS.map((socket) => ({
-      label: mark(socket === "ALL" ? m.allSockets : socket, socket === s.filters.socket),
+      label: checkmark(socket === "ALL" ? m.allSockets : socket, socket === s.filters.socket),
       action: { type: "search", search: withFilters({ ...s.filters, socket }) },
     })),
   );
   rows.push(
     CONNECTORS.map((connector) => ({
-      label: mark(
-        connector === null ? m.anyConnector : connector === "Type2" ? "Type 2" : connector,
+      label: checkmark(
+        connector === null ? m.anyConnector : CONNECTOR_LABELS[connector],
         connector === s.filters.connector,
       ),
       action: { type: "search", search: withFilters({ ...s.filters, connector }) },

@@ -1,17 +1,18 @@
-import type { Lang } from "../env.js";
-import type { YongaGet } from "../yonga/client.js";
 import type { Socket, StationDetail } from "../yonga/types.js";
-import { esc, footer, withUtm } from "./format.js";
+import { esc, footer } from "./format.js";
 import { t } from "./i18n/index.js";
-import type { Button, Reply } from "./model.js";
+import { withUtm } from "./links.js";
+import { type Button, CONNECTOR_LABELS, type Reply } from "./model.js";
+import type { SearchDeps } from "./search.js";
 
+/** API socket_standard values → the connector they are. */
 const STANDARDS: Record<string, string> = {
-  DC_CCS: "CCS2",
-  CCS2: "CCS2",
-  DC_CHADEMO: "CHAdeMO",
-  CHADEMO: "CHAdeMO",
-  AC_TYPE2: "Type 2",
-  TYPE2: "Type 2",
+  DC_CCS: CONNECTOR_LABELS.CCS2,
+  CCS2: CONNECTOR_LABELS.CCS2,
+  DC_CHADEMO: CONNECTOR_LABELS.CHAdeMO,
+  CHADEMO: CONNECTOR_LABELS.CHAdeMO,
+  AC_TYPE2: CONNECTOR_LABELS.Type2,
+  TYPE2: CONNECTOR_LABELS.Type2,
 };
 
 function standard(s: Socket): string {
@@ -32,7 +33,7 @@ export function socketLines(sockets: Socket[]): string[] {
   return [...groups.values()].sort((a, b) => b.power - a.power).map((g) => `${g.count}× ${esc(g.label)}`);
 }
 
-export async function stationDetails(id: number, deps: { yonga: YongaGet; lang: Lang }): Promise<Reply> {
+export async function stationDetails(id: number, deps: SearchDeps): Promise<Reply> {
   const m = t(deps.lang);
   const { data: s } = await deps.yonga.get<StationDetail>(`/charging-stations/${id}`);
   const lines = [`⚡ <b>${esc(s.name)}</b>`];

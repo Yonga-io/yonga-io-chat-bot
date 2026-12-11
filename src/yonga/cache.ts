@@ -1,5 +1,6 @@
 import type { KV } from "../env.js";
 import { log } from "../ops/log.js";
+import { sha256Hex } from "../ops/util.js";
 import { type Query, YongaError, type YongaGet } from "./client.js";
 import type { Envelope } from "./types.js";
 
@@ -9,11 +10,6 @@ const KEEP_SECONDS = 86_400;
 interface Entry {
   at: number;
   body: Envelope<unknown>;
-}
-
-async function hash(text: string): Promise<string> {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 /**
@@ -33,7 +29,7 @@ export class CachedYonga implements YongaGet {
     const sorted = Object.entries(query)
       .filter(([, v]) => v !== undefined)
       .sort(([a], [b]) => a.localeCompare(b));
-    const key = `c:${await hash(`${path}?${JSON.stringify(sorted)}`)}`;
+    const key = `c:${await sha256Hex(`${path}?${JSON.stringify(sorted)}`)}`;
     const raw = await this.kv.get(key);
     const entry = raw ? (JSON.parse(raw) as Entry) : null;
     if (entry && Date.now() - entry.at < this.ttlSeconds * 1000) {

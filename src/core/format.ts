@@ -1,15 +1,10 @@
 import type { Lang } from "../env.js";
 import type { SocketsSummary, StationRow } from "../yonga/types.js";
 import { t } from "./i18n/index.js";
-
-export const UTM = "utm_source=telegram&utm_medium=bot&utm_campaign=yonga-io-chat-bot";
+import { YONGA_HOME } from "./links.js";
 
 export function esc(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-}
-
-export function withUtm(url: string): string {
-  return `${url}${url.includes("?") ? "&" : "?"}${UTM}`;
 }
 
 export function km(n: number, lang: Lang): string {
@@ -38,5 +33,5 @@ export function stationLine(n: number, s: StationRow, lang: Lang): string {
 }
 
 export function footer(lang: Lang): string {
-  return `<i>${t(lang).dataSource(`<a href="${withUtm("https://yonga.io/")}">Yonga.io</a>`)}</i>`;
+  return `<i>${t(lang).dataSource(`<a href="${YONGA_HOME}">Yonga.io</a>`)}</i>`;
 }
