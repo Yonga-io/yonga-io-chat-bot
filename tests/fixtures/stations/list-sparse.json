@@ -1,0 +1,59 @@
+{
+  "recorded": true,
+  "request": {
+    "method": "GET",
+    "path": "/charging-stations",
+    "query": {
+      "limit": 2,
+      "city": "ankara",
+      "fields": "id,name,sockets_summary"
+    },
+    "auth": true
+  },
+  "status": 200,
+  "headers": {
+    "x-ratelimit-limit": "1000",
+    "x-ratelimit-remaining": "997",
+    "content-type": "application/json"
+  },
+  "body": {
+    "data": [
+      {
+        "id": 11395,
+        "name": "Kentpark Avm",
+        "sockets_summary": {
+          "total": 10,
+          "ultra_fast": 0,
+          "very_fast": 10,
+          "fast": 0,
+          "slow": 0
+        }
+      },
+      {
+        "id": 11329,
+        "name": "Armada AVM",
+        "sockets_summary": {
+          "total": 2,
+          "ultra_fast": 0,
+          "very_fast": 2,
+          "fast": 0,
+          "slow": 0
+        }
+      }
+    ],
+    "meta": {
+      "pagination": {
+        "page": 1,
+        "limit": 2,
+        "total_pages": 1091,
+        "total_results": 2182
+      },
+      "filters": {
+        "longitude": null,
+        "latitude": null,
+        "radius": null,
+        "search_term": null
+      }
+    }
+  }
+}

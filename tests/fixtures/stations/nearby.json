@@ -1,0 +1,100 @@
+{
+  "recorded": true,
+  "request": {
+    "method": "GET",
+    "path": "/charging-stations",
+    "query": {
+      "latitude": 41.0369,
+      "longitude": 28.985,
+      "radius": 3,
+      "socket_type": "DC",
+      "limit": 2,
+      "fields": "summary"
+    },
+    "auth": true
+  },
+  "status": 200,
+  "headers": {
+    "x-ratelimit-limit": "1000",
+    "x-ratelimit-remaining": "996",
+    "content-type": "application/json"
+  },
+  "body": {
+    "data": [
+      {
+        "id": 8771,
+        "name": "The Marmara, Taksim",
+        "slug": "the-marmara-taksim",
+        "longitude": "28.98627800",
+        "latitude": "41.03619400",
+        "distance": 0.13,
+        "network": {
+          "name": "eşarj",
+          "slug": "esarj"
+        },
+        "city": {
+          "name": "İstanbul",
+          "slug": "istanbul"
+        },
+        "district": {
+          "name": "Beyoğlu",
+          "slug": "beyoglu"
+        },
+        "is_green_station": "true",
+        "yonga_url": "https://yonga.io/sarj-istasyonlari/istanbul/the-marmara-taksim-esarj",
+        "map_url": "https://www.google.com/maps?q=41.036194,28.986278",
+        "sockets_summary": {
+          "total": 2,
+          "ultra_fast": 0,
+          "very_fast": 2,
+          "fast": 0,
+          "slow": 0
+        }
+      },
+      {
+        "id": 9100,
+        "name": "Cvk Otel Otoparkı",
+        "slug": "cvk-otel-otoparki",
+        "longitude": "28.98849000",
+        "latitude": "41.03489600",
+        "distance": 0.37,
+        "network": {
+          "name": "Pirim Şarj",
+          "slug": "pirim-sarj"
+        },
+        "city": {
+          "name": "İstanbul",
+          "slug": "istanbul"
+        },
+        "district": {
+          "name": "Beyoğlu",
+          "slug": "beyoglu"
+        },
+        "is_green_station": "false",
+        "yonga_url": "https://yonga.io/sarj-istasyonlari/istanbul/cvk-otel-otoparki-pirim-sarj",
+        "map_url": "https://www.google.com/maps?q=41.034896,28.98849",
+        "sockets_summary": {
+          "total": 3,
+          "ultra_fast": 0,
+          "very_fast": 2,
+          "fast": 0,
+          "slow": 1
+        }
+      }
+    ],
+    "meta": {
+      "pagination": {
+        "page": 1,
+        "limit": 2,
+        "total_pages": 22,
+        "total_results": 44
+      },
+      "filters": {
+        "longitude": 28.985,
+        "latitude": 41.0369,
+        "radius": 3,
+        "search_term": null
+      }
+    }
+  }
+}

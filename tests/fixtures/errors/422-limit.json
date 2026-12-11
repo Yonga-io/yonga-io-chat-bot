@@ -1,0 +1,30 @@
+{
+  "recorded": true,
+  "request": {
+    "method": "GET",
+    "path": "/charging-stations",
+    "query": {
+      "limit": 500
+    },
+    "auth": true
+  },
+  "status": 422,
+  "headers": {
+    "x-ratelimit-limit": "1000",
+    "x-ratelimit-remaining": "975",
+    "content-type": "application/json"
+  },
+  "body": {
+    "data": null,
+    "error": {
+      "status": 422,
+      "name": "ValidationError",
+      "message": "The given data was invalid.",
+      "details": {
+        "limit": [
+          "limit değeri 100 değerinden küçük olmalıdır."
+        ]
+      }
+    }
+  }
+}

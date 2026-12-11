@@ -1,0 +1,11 @@
+{
+  "recorded": false,
+  "source": "API & MCP reference §7 (ForbiddenError); hand-written",
+  "request": { "method": "GET", "path": "/events/stations-changelog", "query": { "days": 7 }, "auth": true },
+  "status": 403,
+  "headers": { "x-ratelimit-limit": "1000", "x-ratelimit-remaining": "990", "content-type": "application/json" },
+  "body": {
+    "data": null,
+    "error": { "status": 403, "name": "ForbiddenError", "message": "This token does not have the stats:read ability.", "details": {} }
+  }
+}

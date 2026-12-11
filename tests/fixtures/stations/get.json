@@ -1,0 +1,91 @@
+{
+  "recorded": true,
+  "request": {
+    "method": "GET",
+    "path": "/charging-stations/corumbel-dc",
+    "query": {},
+    "auth": true
+  },
+  "status": 200,
+  "headers": {
+    "x-ratelimit-limit": "1000",
+    "x-ratelimit-remaining": "993",
+    "content-type": "application/json"
+  },
+  "body": {
+    "data": {
+      "id": 14743,
+      "station_epdk_id": "ŞRJ/18971",
+      "epdk_id": "srj18971",
+      "name": "Corumbel-dc",
+      "slug": "corumbel-dc",
+      "network": {
+        "id": 478,
+        "name": "EKA ENERJİ",
+        "slug": "eka-enerji",
+        "company_name": "EKA ENERJİ VE TEKNOLOJİ ANONİM ŞİRKETİ",
+        "phone": "0 (532) 700 99 03",
+        "email": "info@ekaenerji.com",
+        "website_url": "https://www.ekaenerji.com/"
+      },
+      "city": {
+        "id": 24,
+        "name": "Çorum",
+        "slug": "corum",
+        "plaka": "19"
+      },
+      "district": {
+        "id": 267,
+        "name": "Merkez",
+        "slug": "merkez"
+      },
+      "mahalle": null,
+      "address": "Karakeçili Mahallesi Recep Tayyip Erdoğan Caddesi  No:10 Merkez / ÇORUM, Merkez, Çorum",
+      "longitude": "34.95670000",
+      "latitude": "40.55270000",
+      "coordinates": {
+        "lat": 40.5527,
+        "lng": 34.9567
+      },
+      "google_place_id": null,
+      "phone": null,
+      "service_type": "public",
+      "is_public": "true",
+      "is_green_station": "true",
+      "notes": "Çorum'un Merkez ilçesine bağlı Karakeçili Mahallesi'nde, Recep Tayyip Erdoğan Caddesi No:10 adresinde yer alan Corumbel-dc şarj istasyonu, elektrikli araç kullanıcılarına EKA ENERJİ şarj ağı güvencesiyle hızlı ve etkin bir dolum imkanı sunmaktadır. Toplam 2 adet DC_CCS soketiyle donatılmış olan bu istasyon, her biri 120 kW DC güç kapasitesine sahip olup, araçlarınızı kısa sürede şarj etmenize olanak tanır. Özellikle uzun yolculuklarda hızlı bir mola vermek, şehirlerarası geçişlerde enerji takviyesi yapmak veya acil şarj ihtiyaçlarını karşılamak için oldukça uygun olan bu halka açık istasyon, kesintisiz bir sürüş deneyimi için ideal bir noktadır.",
+      "station_status": "active",
+      "web_status": "published",
+      "yonga_url": "https://yonga.io/sarj-istasyonlari/corum/corumbel-dc-eka-enerji",
+      "map_url": "https://www.google.com/maps?q=40.5527,34.9567",
+      "error_message": null,
+      "sockets": [
+        {
+          "id": 5152794,
+          "socket_number": "SKT/52766",
+          "socket_type": "DC",
+          "socket_standard": "DC_CCS",
+          "power_kw": 120,
+          "status": "available",
+          "web_status": "draft",
+          "error_message": null,
+          "created_at": "2026-12-11T00:01:04.000000Z",
+          "updated_at": "2026-12-11T00:01:04.000000Z"
+        },
+        {
+          "id": 5152795,
+          "socket_number": "SKT/52767",
+          "socket_type": "DC",
+          "socket_standard": "DC_CCS",
+          "power_kw": 120,
+          "status": "available",
+          "web_status": "draft",
+          "error_message": null,
+          "created_at": "2026-12-11T00:01:04.000000Z",
+          "updated_at": "2026-12-11T00:01:04.000000Z"
+        }
+      ],
+      "created_at": "2025-11-08T22:50:04.000000Z",
+      "updated_at": "2026-09-03T21:26:27.000000Z"
+    }
+  }
+}

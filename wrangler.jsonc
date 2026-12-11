@@ -1,0 +1,37 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "yonga-io-chat-bot",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  // Secrets (set with `wrangler secret put <NAME> --env <env>`):
+  //   YONGA_API_TOKEN, TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET
+  // vars and kv_namespaces are not inherited by environments, so each one lists its own.
+  "env": {
+    "staging": {
+      "name": "yonga-io-chat-bot-staging",
+      "kv_namespaces": [{ "binding": "BOT_KV", "id": "REPLACE_WITH_STAGING_KV_ID" }],
+      "vars": {
+        "DEFAULT_RADIUS_KM": "3",
+        "DEFAULT_LANGUAGE": "tr",
+        "RATE_LIMIT_PER_USER_PER_MIN": "10",
+        "RATE_LIMIT_PER_USER_PER_DAY": "100",
+        "CACHE_TTL_SECONDS": "600"
+      }
+    },
+    "production": {
+      "name": "yonga-io-chat-bot",
+      "kv_namespaces": [{ "binding": "BOT_KV", "id": "REPLACE_WITH_PRODUCTION_KV_ID" }],
+      "vars": {
+        "DEFAULT_RADIUS_KM": "3",
+        "DEFAULT_LANGUAGE": "tr",
+        "RATE_LIMIT_PER_USER_PER_MIN": "10",
+        "RATE_LIMIT_PER_USER_PER_DAY": "100",
+        "CACHE_TTL_SECONDS": "600"
+        // "OPERATOR_CHAT_ID": "123456789",
+        // "DAILY_YONGA_CALL_ALERT_THRESHOLDS": "5000,10000",
+        // "ALLOW_GROUP_CHATS": "false"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "recorded": true,
+  "request": {
+    "method": "GET",
+    "path": "/charging-stations",
+    "query": {
+      "limit": 1
+    },
+    "auth": false
+  },
+  "status": 401,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "body": {
+    "meta": {
+      "message": "Valid Access token is Required",
+      "status": 401
+    }
+  }
+}

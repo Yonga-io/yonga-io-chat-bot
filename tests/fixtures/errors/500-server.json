@@ -1,0 +1,11 @@
+{
+  "recorded": false,
+  "source": "API & MCP reference §7 (InternalServerError); hand-written",
+  "request": { "method": "GET", "path": "/charging-stations", "query": { "limit": 1 }, "auth": true },
+  "status": 500,
+  "headers": { "content-type": "application/json" },
+  "body": {
+    "data": null,
+    "error": { "status": 500, "name": "InternalServerError", "message": "Internal server error", "details": {} }
+  }
+}
