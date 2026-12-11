@@ -1,0 +1,12 @@
+# Internal product doc, kept out of the public repo
+yonga-io-chat-bot.md
+
+node_modules/
+dist/
+coverage/
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.example
+.DS_Store
